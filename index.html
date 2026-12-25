@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes — AI Creative Studio & Visual Workspace</title>
+  <meta name="description" content="Template ruang kerja kreatif HEROES. Jelajahi studio visual, chat demo, dan pustaka aset tanpa akun." />
+  <meta name="theme-color" content="#FAFAFC" />
+</head>
+<body class="p-0 md:p-3 lg:p-4 h-dvh w-full overflow-hidden flex items-center justify-center">
+
+  <noscript>Aktifkan JavaScript untuk menggunakan demo HEROES.</noscript>
+
+  <!-- MAIN APPLICATION SHELL (1:1 Rounded Container Clone) -->
+  <div id="appShell" class="relative w-full h-full max-w-[1600px] bg-[#FAFAFC] md:rounded-[24px] shadow-[0_24px_70px_-18px_rgba(15,23,42,0.22)] border border-white/75 flex overflow-hidden">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="mobileSidebarBackdrop" class="fixed inset-0 z-40 overlay-backdrop hidden lg:hidden" onclick="HeroesApp.toggleMobileSidebar(false)"></div>
+
+    <!-- LEFT SIDEBAR (Independent Scroll, 1:1 Proportions) -->
+    <aside id="leftSidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[238px] shrink-0 bg-[#F4F5F9] border-r border-slate-200/80 flex flex-col justify-between transition-transform duration-200 ease-out -translate-x-full lg:translate-x-0 h-full">
+      <div class="flex-1 overflow-y-auto px-3.5 pt-5 pb-3">
+        <!-- Brand Logo (Custom SVG replacing SETO -> HEROES) -->
+        <div class="flex items-center justify-between px-2.5 mb-6">
+          <button type="button" onclick="HeroesApp.navigate('home')" class="flex items-center gap-2.5 group focus:outline-none">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <rect x="2" y="2" width="24" height="24" rx="8" fill="#1E1B4B"/>
+              <path d="M14 5.5C14.7 10.1 17.9 13.3 22.5 14C17.9 14.7 14.7 17.9 14 22.5C13.3 17.9 10.1 14.7 5.5 14C10.1 13.3 13.3 10.1 14 5.5Z" fill="url(#heroesLogoGrad)"/>
+              <circle cx="14" cy="14" r="2.2" fill="#FFFFFF"/>
+              <defs>
+                <linearGradient id="heroesLogoGrad" x1="5.5" y1="5.5" x2="22.5" y2="22.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#818CF8"/>
+                  <stop offset="0.55" stop-color="#4F46E5"/>
+                  <stop offset="1" stop-color="#F59E0B"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="font-display font-extrabold tracking-tight text-[16px] text-slate-900">HEROES</span>
+          </button>
+          <button type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-white/70" onclick="HeroesApp.toggleMobileSidebar(false)" aria-label="Tutup menu">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Primary Nav Items -->
+        <nav id="primaryNav" class="space-y-1" aria-label="Navigasi utama">
+          <!-- Rendered dynamically by JS for active state & live notification badge -->
+        </nav>
+
+        <!-- Collapsible AI tools Section -->
+        <div class="mt-6 pt-3 border-t border-slate-200/70">
+          <button type="button" id="aiToolsToggleBtn" onclick="HeroesApp.toggleAiTools()" class="w-full flex items-center justify-between px-3 py-2 text-[12.5px] font-semibold text-slate-800 hover:text-brand-600 rounded-lg transition-colors">
+            <span>AI tools</span>
+            <i id="aiToolsChevron" data-lucide="chevron-up" class="w-3.5 h-3.5 text-slate-500 transition-transform duration-200"></i>
+          </button>
+          <div id="aiToolsSubmenu" class="mt-1 space-y-1 overflow-hidden transition-all duration-200">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Profile & Upgrade Card (Exact 1:1 Layout from Screenshot) -->
+      <div class="p-3.5 pt-2 shrink-0">
+        <div class="profile-card-glass rounded-[18px] p-3 text-white">
+          <button type="button" onclick="HeroesApp.toggleDropdown('sidebarProfileMenu')" class="w-full flex items-center gap-2.5 text-left mb-3 group focus:outline-none">
+            <div class="relative shrink-0">
+              <img id="sidebarAvatarImg" src="/images/avatar-nadia.jpg" alt="Nadia Pratama" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/50" onerror="HeroesApp.imgFallback(this,'NP')" />
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#8693AB]" title="Online"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="sidebarUserName" class="text-[12.5px] font-semibold text-white truncate leading-tight">Nadia Pratama</p>
+              <p id="sidebarUserHandle" class="text-[11px] text-white/80 truncate mt-0.5">@nadia_pr</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="HeroesApp.openUpgradeModal()" class="upgrade-btn-glass w-full rounded-full py-1.5 px-2 flex items-center gap-2.5 text-white text-[12px] font-medium">
+            <span class="w-6 h-6 rounded-full bg-[#1E1B4B] flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent-400"></i>
+            </span>
+            <span class="flex-1 text-center pr-4 font-medium">Upgrade Now</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Profile Popover -->
+        <div id="sidebarProfileMenu" class="hidden absolute bottom-[124px] left-3.5 w-[210px] bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-50 animate-scale">
+          <div class="px-3.5 py-2 border-b border-slate-100">
+            <p class="text-xs font-semibold text-slate-800">Heroes Pro Trial</p>
+            <p class="text-[11px] text-slate-500">nadia@heroes.studio</p>
+          </div>
+          <button type="button" onclick="HeroesApp.navigate('settings'); HeroesApp.closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2">
+            <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Profil & Pengaturan
+          </button>
+          <button type="button" onclick="HeroesApp.openUpgradeModal(); HeroesApp.closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2">
+            <i data-lucide="crown" class="w-3.5 h-3.5 text-accent-500"></i> Paket & Billing
+          </button>
+          <div class="my-1 border-t border-slate-100"></div>
+          <button type="button" onclick="HeroesApp.confirmResetDefault(); HeroesApp.closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-xs text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Default
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE COLUMN (Sticky Topbar + Independent Scroll Main View) -->
+    <div class="flex-1 flex flex-col min-w-0 h-full bg-[#FAFAFC]">
+      <!-- Sticky Minimal Topbar (Matches clean aesthetic while powering micro-UI) -->
+      <header class="sticky top-0 z-30 h-13 min-h-[52px] px-4 md:px-6 bg-[#FAFAFC]/85 backdrop-blur-md border-b border-slate-200/60 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="HeroesApp.toggleMobileSidebar(true)" class="lg:hidden p-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-600 shadow-xs" aria-label="Buka navigasi">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <!-- Breadcrumb -->
+          <nav id="breadcrumbNav" class="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 truncate" aria-label="Breadcrumb">
+            <span class="font-medium text-slate-400">Heroes</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
+            <span id="breadcrumbCurrent" class="font-semibold text-slate-800 truncate">Home</span>
+          </nav>
+          <span role="note" aria-label="Mode demo" title="Respons dan gambar AI disimulasikan" class="rounded-full bg-brand-50 px-2 py-1 text-[11px] font-semibold text-brand-700">Demo</span>
+        </div>
+
+        <!-- Right Micro-UI Controls: Global Search, Notification Bell, Chat History Toggle, Profile -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Global Search Box -->
+          <div class="relative hidden sm:block">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="globalSearchInput" type="text" placeholder="Cari proyek, aset, chat..." oninput="HeroesApp.handleGlobalSearch(this.value)" onfocus="HeroesApp.handleGlobalSearch(this.value)" class="w-44 md:w-56 pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200/80 rounded-full text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 transition-all" />
+            <!-- Global Search Results Dropdown -->
+            <div id="globalSearchDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden z-50 animate-scale">
+              <div id="globalSearchResults" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
+          <!-- Notification Bell Dropdown -->
+          <div class="relative">
+            <button type="button" onclick="HeroesApp.toggleDropdown('notifDropdown')" class="has-tooltip relative p-2 rounded-full bg-white border border-slate-200/80 text-slate-600 hover:text-brand-600 hover:border-brand-200 transition-colors" data-tooltip="Notifikasi" aria-label="Notifikasi">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="topbarNotifBadge" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">8</span>
+            </button>
+            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-50 animate-scale overflow-hidden">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-900">Notifikasi</span>
+                  <span id="notifDropdownCount" class="px-1.5 py-0.5 rounded-full bg-brand-50 text-brand-600 text-[10px] font-bold">8 baru</span>
+                </div>
+                <button type="button" onclick="HeroesApp.markAllNotificationsRead()" class="text-[11px] font-medium text-brand-600 hover:text-brand-700">Tandai semua dibaca</button>
+              </div>
+              <div id="notifDropdownList" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+              <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 text-center">
+                <button type="button" onclick="HeroesApp.navigate('notifications'); HeroesApp.closeAllDropdowns();" class="text-xs font-semibold text-brand-600 hover:text-brand-700">Buka Pusat Notifikasi →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Chat History Toggle Button -->
+          <button type="button" id="toggleRightPanelBtn" onclick="HeroesApp.toggleRightPanel()" class="has-tooltip p-2 rounded-full bg-white border border-slate-200/80 text-slate-600 hover:text-brand-600 hover:border-brand-200 transition-colors" data-tooltip="Panel Chat History" aria-label="Toggle Chat History">
+            <i data-lucide="panel-right" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Topbar Profile Dropdown -->
+          <div class="relative">
+            <button type="button" onclick="HeroesApp.toggleDropdown('topbarProfileMenu')" class="flex items-center gap-1.5 p-0.5 pr-2 rounded-full bg-white border border-slate-200/80 hover:border-brand-200 transition-colors focus:outline-none">
+              <img src="/images/avatar-nadia.jpg" alt="Nadia Pratama" class="w-7 h-7 rounded-full object-cover" onerror="HeroesApp.imgFallback(this,'NP')" />
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+            </button>
+            <div id="topbarProfileMenu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-50 animate-scale">
+              <div class="px-3.5 py-2 border-b border-slate-100">
+                <p class="text-xs font-semibold text-slate-900">Nadia Pratama</p>
+                <p class="text-[11px] text-slate-500">Creative Lead · @nadia_pr</p>
+              </div>
+              <button type="button" onclick="HeroesApp.navigate('studio'); HeroesApp.closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Buka Studio Visual
+              </button>
+              <button type="button" onclick="HeroesApp.navigate('settings'); HeroesApp.closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-xs text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i> Pengaturan Workspace
+              </button>
+              <div class="my-1 border-t border-slate-100"></div>
+              <button type="button" onclick="HeroesApp.confirmResetDefault(); HeroesApp.closeAllDropdowns();" class="w-full px-3.5 py-2 text-left text-xs text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Default
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE CONTENT CANVAS -->
+      <main id="mainContent" class="flex-1 overflow-y-auto px-4 md:px-7 py-5 relative">
+        <!-- Dynamically rendered per active route -->
+      </main>
+    </div>
+
+    <!-- RIGHT PANEL: CHAT HISTORY (1:1 Clone of Elevated White Card on Right) -->
+    <div id="rightPanelBackdrop" class="fixed inset-0 z-40 overlay-backdrop hidden xl:hidden" onclick="HeroesApp.toggleRightPanel(false)"></div>
+    <aside id="rightPanel" class="fixed xl:static inset-y-0 right-0 z-50 w-[308px] shrink-0 p-3 pl-0 bg-[#FAFAFC] transition-transform duration-200 ease-out translate-x-full xl:translate-x-0 h-full flex flex-col">
+      <div class="bg-white rounded-[20px] border border-slate-200/75 shadow-[0_4px_24px_rgba(15,23,42,0.04)] flex flex-col h-full overflow-hidden">
+        <!-- Header -->
+        <div class="px-5 pt-5 pb-3 flex items-center justify-between shrink-0">
+          <h2 class="font-display font-bold text-[15px] text-slate-900 tracking-tight">Chat history</h2>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="HeroesApp.toggleChatSelectMode()" class="has-tooltip w-8 h-8 rounded-full bg-slate-100/90 hover:bg-brand-50 hover:text-brand-600 text-slate-500 flex items-center justify-center transition-colors" data-tooltip="Pilih / Kelola Chat" aria-label="Kelola chat">
+              <i data-lucide="folder-kanban" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" onclick="HeroesApp.toggleRightPanel(false)" class="xl:hidden w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center" aria-label="Tutup panel">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="px-4 pb-3 shrink-0">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="chatHistorySearch" type="text" placeholder="Search..." oninput="HeroesApp.renderChatHistory()" class="w-full pl-9 pr-3.5 py-2 text-[12.5px] bg-[#F8FAFC] border border-slate-200/80 rounded-full text-slate-700 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 transition-all" />
+          </div>
+        </div>
+
+        <!-- Bulk Action Bar for Checked Chats -->
+        <div id="chatBulkBar" class="hidden mx-4 mb-2.5 px-3 py-2 rounded-xl bg-brand-50 border border-brand-200/80 flex items-center justify-between text-xs animate-scale">
+          <span id="chatBulkCount" class="font-semibold text-brand-700">0 dipilih</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="HeroesApp.clearChatSelection()" class="px-2 py-1 rounded-lg text-slate-600 hover:bg-white text-[11px] font-medium">Batal</button>
+            <button type="button" onclick="HeroesApp.deleteSelectedChats()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold">Hapus</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Chat History Items -->
+        <div id="chatHistoryList" class="flex-1 overflow-y-auto px-4 pb-3 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Sticky Bottom CTA -->
+        <div class="p-4 pt-2.5 border-t border-slate-100 shrink-0 bg-white">
+          <button type="button" onclick="HeroesApp.createNewChat()" class="btn-obsidian w-full py-2.5 px-4 rounded-full text-white text-[12.5px] font-semibold tracking-wide flex items-center justify-center gap-2">
+            <span>Create new chat</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CRUD CREATE / EDIT MODAL -->
+  <div id="crudModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 overlay-backdrop" onclick="if(event.target===this) HeroesApp.closeModal('crudModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-scale">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="crudModalTitle" class="font-display font-bold text-base text-slate-900">Tambah Data</h3>
+          <p id="crudModalSubtitle" class="text-xs text-slate-500 mt-0.5">Lengkapi formulir di bawah ini.</p>
+        </div>
+        <button type="button" onclick="HeroesApp.closeModal('crudModal')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Tutup modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="crudForm" onsubmit="HeroesApp.submitCrudForm(event)" class="p-5 overflow-y-auto space-y-4">
+        <div id="crudFormFields" class="space-y-3.5"></div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="HeroesApp.closeModal('crudModal')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors">Batal</button>
+          <button type="submit" id="crudSubmitBtn" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAIL SLIDE-OVER DRAWER -->
+  <div id="detailDrawer" class="fixed inset-0 z-[70] hidden justify-end overlay-backdrop" onclick="if(event.target===this) HeroesApp.closeModal('detailDrawer')">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-200 flex flex-col animate-scale">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="detailDrawerTitle" class="font-display font-bold text-base text-slate-900">Detail Item</h3>
+        <button type="button" onclick="HeroesApp.closeModal('detailDrawer')" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Tutup drawer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detailDrawerBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div id="detailDrawerFooter" class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/70 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (Delete / Reset) -->
+  <div id="confirmModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 overlay-backdrop" onclick="if(event.target===this) HeroesApp.closeModal('confirmModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-5 animate-scale">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirmModalTitle" class="font-display font-bold text-sm text-slate-900">Konfirmasi Hapus</h3>
+          <p id="confirmModalDesc" class="text-xs text-slate-500 mt-1 leading-relaxed">Tindakan ini akan menghapus data terpilih secara permanen dari workspace Anda.</p>
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" onclick="HeroesApp.closeModal('confirmModal')" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button type="button" id="confirmModalActionBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADE PLAN MODAL -->
+  <div id="upgradeModal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 overlay-backdrop" onclick="if(event.target===this) HeroesApp.closeModal('upgradeModal')">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden animate-scale">
+      <div class="bg-gradient-to-r from-[#1E1B4B] via-[#4F46E5] to-[#7C3AED] px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold text-accent-400 mb-1.5">
+            <i data-lucide="sparkles" class="w-3 h-3"></i> Heroes Pro Studio
+          </span>
+          <h3 class="font-display font-bold text-lg">Tingkatkan Kapasitas Kreatif Anda</h3>
+        </div>
+        <button type="button" onclick="HeroesApp.closeModal('upgradeModal')" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-200 p-4 flex flex-col">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Starter</p>
+          <p class="font-display text-2xl font-extrabold text-slate-900 mt-1">Rp 0 <span class="text-xs font-normal text-slate-400">/bln</span></p>
+          <ul class="mt-3 space-y-2 text-xs text-slate-600 flex-1">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> 50 generasi visual / bulan</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> 3 koleksi aktif</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> Resolusi HD standar</li>
+          </ul>
+          <button type="button" onclick="HeroesApp.closeModal('upgradeModal')" class="mt-4 w-full py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Paket Saat Ini</button>
+        </div>
+        <div class="rounded-2xl border-2 border-brand-600 bg-brand-50/35 p-4 flex flex-col relative">
+          <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-accent-500 text-white text-[10px] font-bold">POPULER</span>
+          <p class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Pro Unlimited</p>
+          <p class="font-display text-2xl font-extrabold text-slate-900 mt-1">Rp 299rb <span class="text-xs font-normal text-slate-400">/bln</span></p>
+          <ul class="mt-3 space-y-2 text-xs text-slate-700 flex-1">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600"></i> Generasi visual tanpa batas</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600"></i> Style Builder & API prioritas</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-600"></i> Kolaborasi tim hingga 15 anggota</li>
+          </ul>
+          <button type="button" onclick="HeroesApp.activateProPlan()" class="mt-4 w-full py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition-colors">Aktifkan Heroes Pro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
