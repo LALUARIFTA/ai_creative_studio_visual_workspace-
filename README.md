@@ -1,6 +1,6 @@
 # HEROES — AI Creative Studio
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template frontend untuk ruang kerja kreatif: eksplorasi visual, riwayat chat, studio proyek, koleksi, dan pustaka aset. Demo bisa dicoba tanpa akun atau API key.
 
